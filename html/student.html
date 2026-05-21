@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Dashboard — Raise and track campus complaints at NIT Srinagar.">
+  <title>Student Dashboard — NIT Srinagar Grievance Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <div class="logo-icon">🏛️</div>
+        <span>Grievance Portal</span>
+      </div>
+      <div class="navbar-user">
+        <span>👤 <span id="userEnroll"></span></span>
+        <button class="btn btn-sm btn-secondary" id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Page Tabs -->
+    <div style="padding: 20px 32px 0;">
+      <div class="tabs" style="max-width:400px;">
+        <button class="tab active" id="tabRaise">📝 Raise Issue</button>
+        <button class="tab" id="tabTracker">📊 Issue Tracker</button>
+      </div>
+    </div>
+
+    <!-- PAGE 1: Raise Issue -->
+    <div id="pageRaise" style="padding: 0 32px 32px;">
+      <h2 style="margin-bottom:4px;">Select a Category</h2>
+      <p style="color:var(--text-muted);margin-bottom:12px;font-size:0.92rem;">Click on a category to raise your complaint. A ready-made email will be generated for you.</p>
+      <div class="category-grid" id="categoryGrid"></div>
+    </div>
+
+    <!-- PAGE 2: Issue Tracker -->
+    <div id="pageTracker" style="display:none; padding: 0 32px 32px;">
+      <h2 style="margin-bottom:20px;">Your Complaint Status</h2>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Raised</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPending">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statProgress">0</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statResolved">0</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+      </div>
+
+      <!-- Pie Charts -->
+      <h3 style="margin-bottom:16px; color:var(--text-secondary);">Category-wise Breakdown</h3>
+      <div class="charts-grid" id="chartsGrid"></div>
+
+      <!-- Complaints List -->
+      <h3 style="margin:28px 0 16px; color:var(--text-secondary);">Your Complaints</h3>
+      <div id="complaintsList"></div>
+    </div>
+  </div>
+
+  <!-- Issue Modal -->
+  <div class="modal-overlay" id="issueModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2><span id="modalIcon"></span> <span id="modalTitle"></span></h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+
+      <label class="form-label">Email Preview (auto-generated)</label>
+      <pre class="email-preview open" id="emailPreview"></pre>
+
+      <div class="form-group" style="margin-top:20px;">
+        <label class="form-label" for="issueInput">Describe Your Issue</label>
+        <textarea class="form-input" id="issueInput" rows="4" placeholder="Type the specific issue you are facing..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg" id="sendBtn">
+        ✉️ Send Complaint to MR/CR
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/student.js"></script>
+</body>
+</html>

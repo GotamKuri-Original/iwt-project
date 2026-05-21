@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NIT Srinagar Grievance Redressal Portal — Login to raise, track, and manage campus complaints.">
+  <title>Login — NIT Srinagar Grievance Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+      <!-- Logo Area -->
+      <div class="logo-area">
+        <div class="icon">🏛️</div>
+        <h1>Grievance Portal</h1>
+        <p>NIT Srinagar — Raise &amp; Track Campus Issues</p>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="tabs" id="roleTabs">
+        <button class="tab active" data-role="student" id="tab-student">Student</button>
+        <button class="tab" data-role="mr" id="tab-mr">MR / CR</button>
+        <button class="tab" data-role="admin" id="tab-admin">Admin</button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="login-error" id="loginError"></div>
+
+      <!-- Student Login Form -->
+      <form id="form-student" class="login-form" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="studentEnroll">Enrollment Number</label>
+          <input class="form-input" type="text" id="studentEnroll" placeholder="e.g. 2024BCSE001" maxlength="12">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="studentPassword">Password</label>
+          <input class="form-input" type="password" id="studentPassword" placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-login-student">
+          🔓 Login as Student
+        </button>
+        <p style="text-align:center; margin-top:14px; font-size:0.8rem; color:var(--text-muted);">
+          Hint: Password is your enrollment number reversed
+        </p>
+      </form>
+
+      <!-- MR/CR Login Form -->
+      <form id="form-mr" class="login-form" style="display:none;" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="mrUsername">Username</label>
+          <input class="form-input" type="text" id="mrUsername" placeholder="MR/CR username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mrPassword">Password</label>
+          <input class="form-input" type="password" id="mrPassword" placeholder="Enter password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-login-mr">
+          🔓 Login as MR/CR
+        </button>
+        <p style="text-align:center; margin-top:14px; font-size:0.8rem; color:var(--text-muted);">
+          Credentials provided by institution
+        </p>
+      </form>
+
+      <!-- Admin Login Form -->
+      <form id="form-admin" class="login-form" style="display:none;" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="adminUsername">Username</label>
+          <input class="form-input" type="text" id="adminUsername" placeholder="Admin username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input class="form-input" type="password" id="adminPassword" placeholder="Enter password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-login-admin">
+          🔓 Login as Admin
+        </button>
+        <p style="text-align:center; margin-top:14px; font-size:0.8rem; color:var(--text-muted);">
+          Institutional coordinator access only
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts (data.js loads constants needed by auth.js) -->
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    // Seed demo data on first visit
+    seedDemoData();
+
+    // If already logged in, redirect
+    const existingSession = getSession();
+    if (existingSession) {
+      if (existingSession.role === 'student') window.location.href = 'student.html';
+      else if (existingSession.role === 'mr') window.location.href = 'mr.html';
+      else if (existingSession.role === 'admin') window.location.href = 'admin.html';
+    }
+
+    // --- Tab Switching ---
+    const tabs = document.querySelectorAll('#roleTabs .tab');
+    const forms = {
+      student: document.getElementById('form-student'),
+      mr: document.getElementById('form-mr'),
+      admin: document.getElementById('form-admin')
+    };
+    const errorEl = document.getElementById('loginError');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const role = tab.dataset.role;
+
+        // Update active tab
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Show correct form
+        Object.values(forms).forEach(f => f.style.display = 'none');
+        forms[role].style.display = 'block';
+
+        // Clear error
+        errorEl.style.display = 'none';
+      });
+    });
+
+    // --- Form Submissions ---
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = 'block';
+    }
+
+    // Student login
+    forms.student.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const result = login('student', {
+        enrollment: document.getElementById('studentEnroll').value,
+        password: document.getElementById('studentPassword').value
+      });
+      if (result.success) {
+        window.location.href = 'student.html';
+      } else {
+        showError(result.message);
+      }
+    });
+
+    // MR/CR login
+    forms.mr.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const result = login('mr', {
+        username: document.getElementById('mrUsername').value,
+        password: document.getElementById('mrPassword').value
+      });
+      if (result.success) {
+        window.location.href = 'mr.html';
+      } else {
+        showError(result.message);
+      }
+    });
+
+    // Admin login
+    forms.admin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const result = login('admin', {
+        username: document.getElementById('adminUsername').value,
+        password: document.getElementById('adminPassword').value
+      });
+      if (result.success) {
+        window.location.href = 'admin.html';
+      } else {
+        showError(result.message);
+      }
+    });
+  </script>
+
+</body>
+</html>

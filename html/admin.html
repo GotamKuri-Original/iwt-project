@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Dashboard — Manage complaints, update progress, and view analytics at NIT Srinagar.">
+  <title>Admin Dashboard — NIT Srinagar Grievance Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <div class="logo-icon">🏛️</div>
+        <span>Grievance Portal — Admin</span>
+      </div>
+      <div class="navbar-user">
+        <span>🔑 <span id="userName"></span></span>
+        <button class="btn btn-sm btn-secondary" id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Tabs -->
+    <div style="padding: 20px 32px 0;">
+      <div class="tabs" style="max-width:400px;">
+        <button class="tab active" id="tabComplaints">📋 Complaints</button>
+        <button class="tab" id="tabAnalytics">📊 Analytics & Heat Map</button>
+      </div>
+    </div>
+
+    <!-- PAGE 1: Complaints Management -->
+    <div id="pageComplaints" style="padding: 0 32px 32px;">
+
+      <!-- Stats -->
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Complaints</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statResolved">0</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statRate">0%</div>
+          <div class="stat-label">Resolution Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statWorst" style="font-size:1rem;">—</div>
+          <div class="stat-label">Most Problematic</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper card" style="padding:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Student</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="complaintsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Analytics -->
+    <div id="pageAnalytics" style="display:none; padding: 0 32px 32px;">
+
+      <h2 style="margin-bottom:24px;">Analytics Dashboard</h2>
+
+      <!-- Heat Map -->
+      <div class="card" style="margin-bottom:28px;">
+        <h3 style="margin-bottom:16px;">🔥 Problem Heat Map — Unresolved Issues by Category</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Darker colors indicate more unresolved complaints. Focus resources on red zones.</p>
+        <div class="heatmap-grid" id="heatMapGrid"></div>
+      </div>
+
+      <!-- Progress Bars -->
+      <div class="card" style="margin-bottom:28px;">
+        <h3 style="margin-bottom:20px;">📈 Resolution Progress by Category</h3>
+        <div id="progressBars"></div>
+      </div>
+
+      <!-- Stacked Bar Chart -->
+      <div class="card" style="margin-bottom:28px;">
+        <div style="height:400px;">
+          <canvas id="overviewChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

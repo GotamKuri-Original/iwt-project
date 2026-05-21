@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MR/CR Dashboard — Review and forward student complaints to officials at NIT Srinagar.">
+  <title>MR/CR Dashboard — NIT Srinagar Grievance Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <div class="logo-icon">🏛️</div>
+        <span>Grievance Portal</span>
+      </div>
+      <div class="navbar-user">
+        <span>🎓 <span id="userName"></span></span>
+        <button class="btn btn-sm btn-secondary" id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3>Filter by Category</h3>
+        <div id="sidebarFilters"></div>
+
+        <hr style="margin:24px 0; border:none; border-top:1px solid var(--border);">
+
+        <h3>Officials</h3>
+        <div id="officialsList" style="font-size:0.85rem;"></div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+          <h2>Student Complaints</h2>
+          <button class="btn btn-primary" id="forwardAllBtn">📤 Forward All Relevant</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid" style="margin-bottom:28px;">
+          <div class="stat-card">
+            <div class="stat-value" id="statReceived">0</div>
+            <div class="stat-label">Total Received</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statForwarded">0</div>
+            <div class="stat-label">Forwarded</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statPendingReview">0</div>
+            <div class="stat-label">Pending Review</div>
+          </div>
+        </div>
+
+        <!-- Complaints List -->
+        <div id="complaintsContainer"></div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/mr.js"></script>
+</body>
+</html>
