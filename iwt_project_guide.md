@@ -630,67 +630,57 @@ window._overviewChart = new Chart(ctx.getContext('2d'), {
     scales: {
       x: { stacked: true },
       y: { stacked: true }
-    }
-  }
-});
-```
-- **`canvas.getContext('2d')`** = gets the 2D drawing context of a `<canvas>` element
-- **`stacked: true`** = bars are stacked on top of each other (not side by side)
-- **`window._overviewChart`** = stored globally so it can be **destroyed** before re-creating (prevents duplicate charts)
-
----
-
 # Part 3: IWT Concepts Cheat Sheet
 
 ## Core Web Technologies
 
-| Technology | What it does |
-|-----------|-------------|
-| **HTML** | Defines the structure and content of web pages (the skeleton) |
-| **CSS** | Handles the styling, design, layout, and animations (the skin and clothes) |
-| **JavaScript** | Adds interactivity, logic, and dynamic updates (the brain) |
+| Technology | What it does | Simple Example |
+|-----------|-------------|----------------|
+| **HTML** | Defines the structure and content of web pages (the skeleton) | `<h1>NIT Srinagar Portal</h1>` |
+| **CSS** | Handles the styling, design, layout, and animations (the skin and clothes) | `h1 { color: #6c63ff; }` |
+| **JavaScript** | Adds interactivity, logic, and dynamic updates (the brain) | `btn.onclick = () => alert('Submitted');` |
 
 ## HTML Concepts Used
 
-| Concept | What it does (Plain English) |
-|---------|-----------------------------|
-| Semantic elements | Tags that describe the meaning of content (like navigation or sidebar) rather than just container boxes |
-| Form elements | Interactive inputs, dropdowns, and buttons that allow users to enter and submit data |
-| Custom data attributes | Custom tags used to store extra data directly inside HTML elements for JavaScript to use |
-| Meta tags | Settings in the background that tell the browser how to display the page or handle text encoding |
-| External resources | Linking styles and scripts from separate files to keep the HTML clean and organized |
+| Concept | What it does (Plain English) | Basic Example |
+|---------|-----------------------------|---------------|
+| Semantic elements | Tags that describe the meaning of content (like navigation or sidebar) rather than just container boxes | `<nav>`, `<main>`, `<aside>`, `<form>` |
+| Form elements | Interactive inputs, dropdowns, and buttons that allow users to enter and submit data | `<input type="text">`, `<button>` |
+| Custom data attributes | Custom tags used to store extra data directly inside HTML elements for JavaScript to use | `data-role="student"` |
+| Meta tags | Settings in the background that tell the browser how to display the page or handle text encoding | `<meta name="viewport" content="...">` |
+| External resources | Linking styles and scripts from separate files to keep the HTML clean and organized | `<link rel="stylesheet" href="...">` |
 
 ## CSS Concepts Used
 
-| Concept | What it does (Plain English) |
-|---------|-----------------------------|
-| CSS Variables | Saved style settings (like colors) that can be reused across the stylesheet to easily change themes |
-| Flexbox | A tool to easily align and space items in a single direction (row or column), like the navbar |
-| CSS Grid | A layout system for columns and rows, used to organize cards and dashboard layouts |
-| Media Queries | Rules that apply different styles based on screen size, making the page look good on phones and computers |
-| Pseudo-elements | Special styling added to elements (like hover effects on card borders) without writing more HTML |
-| Animations | Moving or fading effects that run automatically, like cards sliding up when the page opens |
-| Transitions | Smooth delays when style changes happen, like a button color fading in slowly when hovered |
-| Box Model | How the browser calculates the spacing, borders, and margins around each page element |
-| Positioning | Setting where elements sit on the page (like fixing the navbar to the top when you scroll) |
-| Selectors | Target rules used to pick which HTML elements to style (like class names or IDs) |
+| Concept | What it does (Plain English) | Basic Example |
+|---------|-----------------------------|---------------|
+| CSS Variables | Saved style settings (like colors) that can be reused across the stylesheet to easily change themes | `--primary: #6c63ff;` |
+| Flexbox | A tool to easily align and space items in a single direction (row or column), like the navbar | `display: flex; justify-content: space-between;` |
+| CSS Grid | A layout system for columns and rows, used to organize cards and dashboard layouts | `display: grid; grid-template-columns: 1fr 1fr;` |
+| Media Queries | Rules that apply different styles based on screen size, making the page look good on phones and computers | `@media (max-width: 768px) { ... }` |
+| Pseudo-elements | Special styling added to elements (like hover effects on card borders) without writing more HTML | `::before`, `::after` |
+| Animations | Moving or fading effects that run automatically, like cards sliding up when the page opens | `@keyframes fadeInUp { ... }` |
+| Transitions | Smooth delays when style changes happen, like a button color fading in slowly when hovered | `transition: 0.3s ease;` |
+| Box Model | How the browser calculates the spacing, borders, and margins around each page element | `box-sizing: border-box;` |
+| Positioning | Setting where elements sit on the page (like fixing the navbar to the top when you scroll) | `position: sticky; top: 0;` |
+| Selectors | Target rules used to pick which HTML elements to style (like class names or IDs) | `.btn:hover`, `#loginError` |
 
 ## JavaScript Concepts Used
 
-| Concept | What it does (Plain English) |
-|---------|-----------------------------|
-| DOM manipulation | Changing, adding, or deleting page elements dynamically without reloading the website |
-| Event handling | Waiting for user actions (like clicks or form submissions) and running code in response |
-| Arrow functions | A shorter, modern way of writing functions in JavaScript code |
-| Template literals | A clean way to create text strings with variables mixed in, using backticks |
-| Spread operator | A quick way to copy and merge data from one object or list into another |
-| Array methods | Built-in actions to filter, sort, loop, or search lists of data |
-| localStorage | Storing data in the browser that stays saved even after you close the tab |
-| sessionStorage | Storing data in the browser that gets automatically deleted when you close the tab |
-| Regular Expressions | Pattern matching rules used to check if input formats (like enrollment numbers) are valid |
-| Ternary operator | A quick, one-line shortcut for writing standard if-else decisions |
-| `setTimeout` | Running a specific function or action after a set amount of time has passed |
-| `preventDefault()` | Stopping the default browser behavior, like preventing form submissions from reloading the page |
+| Concept | What it does (Plain English) | Basic Example |
+|---------|-----------------------------|---------------|
+| DOM manipulation | Changing, adding, or deleting page elements dynamically without reloading the website | `document.createElement('div')` |
+| Event handling | Waiting for user actions (like clicks or form submissions) and running code in response | `btn.addEventListener('click', callback)` |
+| Arrow functions | A shorter, modern way of writing functions in JavaScript code | `() => { ... }` |
+| Template literals | A clean way to create text strings with variables mixed in, using backticks | `` `Hello ${name}` `` |
+| Spread operator | A quick way to copy and merge data from one object or list into another | `{ ...obj, ...updates }` |
+| Array methods | Built-in actions to filter, sort, loop, or search lists of data | `.filter()`, `.map()`, `.forEach()` |
+| localStorage | Storing data in the browser that stays saved even after you close the tab | `localStorage.setItem('key', value)` |
+| sessionStorage | Storing data in the browser that gets automatically deleted when you close the tab | `sessionStorage.setItem('session', value)` |
+| Regular Expressions | Pattern matching rules used to check if input formats (like enrollment numbers) are valid | `/^\d{4}[A-Z]{3,5}\d{3}$/` |
+| Ternary operator | A quick, one-line shortcut for writing standard if-else decisions | `condition ? 'yes' : 'no'` |
+| `setTimeout` | Running a specific function or action after a set amount of time has passed | `setTimeout(callback, 3000)` |
+| `preventDefault()` | Stopping the default browser behavior, like preventing form submissions from reloading the page | `event.preventDefault()` |
 
 ---
 
