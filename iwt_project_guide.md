@@ -646,51 +646,51 @@ window._overviewChart = new Chart(ctx.getContext('2d'), {
 
 | Technology | What it does |
 |-----------|-------------|
-| **HTML** | Structure and content of web pages |
-| **CSS** | Visual styling, layout, animations |
-| **JavaScript** | Interactivity, logic, DOM manipulation |
+| **HTML** | Defines the structure and content of web pages (the skeleton) |
+| **CSS** | Handles the styling, design, layout, and animations (the skin and clothes) |
+| **JavaScript** | Adds interactivity, logic, and dynamic updates (the brain) |
 
 ## HTML Concepts Used
 
-| Concept | Example in Your Project |
-|---------|------------------------|
-| Semantic elements | `<nav>`, `<main>`, `<aside>`, `<form>` |
-| Form elements | `<input>`, `<textarea>`, `<select>`, `<button>`, `<label>` |
-| Custom data attributes | `data-role="student"` |
-| Meta tags | viewport, description, charset |
-| External resources | `<link>` for CSS, `<script>` for JS |
+| Concept | What it does (Plain English) |
+|---------|-----------------------------|
+| Semantic elements | Tags that describe the meaning of content (like navigation or sidebar) rather than just container boxes |
+| Form elements | Interactive inputs, dropdowns, and buttons that allow users to enter and submit data |
+| Custom data attributes | Custom tags used to store extra data directly inside HTML elements for JavaScript to use |
+| Meta tags | Settings in the background that tell the browser how to display the page or handle text encoding |
+| External resources | Linking styles and scripts from separate files to keep the HTML clean and organized |
 
 ## CSS Concepts Used
 
-| Concept | Example |
-|---------|---------|
-| CSS Variables | `--accent-1: #6c63ff` → `var(--accent-1)` |
-| Flexbox | Navbar, button groups, complaint headers |
-| CSS Grid | Category cards, stats grid, charts grid |
-| Media Queries | `@media (max-width: 768px)` |
-| Pseudo-elements | `::before`, `::after` on cards and buttons |
-| Animations | `@keyframes fadeInUp`, stagger delays |
-| Transitions | `transition: 0.3s cubic-bezier(...)` |
-| Box Model | `box-sizing: border-box` |
-| Positioning | `sticky`, `fixed`, `absolute`, `relative` |
-| Selectors | class, ID, universal, pseudo-class (`:hover`) |
+| Concept | What it does (Plain English) |
+|---------|-----------------------------|
+| CSS Variables | Saved style settings (like colors) that can be reused across the stylesheet to easily change themes |
+| Flexbox | A tool to easily align and space items in a single direction (row or column), like the navbar |
+| CSS Grid | A layout system for columns and rows, used to organize cards and dashboard layouts |
+| Media Queries | Rules that apply different styles based on screen size, making the page look good on phones and computers |
+| Pseudo-elements | Special styling added to elements (like hover effects on card borders) without writing more HTML |
+| Animations | Moving or fading effects that run automatically, like cards sliding up when the page opens |
+| Transitions | Smooth delays when style changes happen, like a button color fading in slowly when hovered |
+| Box Model | How the browser calculates the spacing, borders, and margins around each page element |
+| Positioning | Setting where elements sit on the page (like fixing the navbar to the top when you scroll) |
+| Selectors | Target rules used to pick which HTML elements to style (like class names or IDs) |
 
 ## JavaScript Concepts Used
 
-| Concept | Example |
-|---------|---------|
-| DOM manipulation | `getElementById`, `createElement`, `appendChild` |
-| Event handling | `addEventListener('click', ...)` |
-| Arrow functions | `(a, b) => a + b` |
-| Template literals | `` `Hello ${name}` `` |
-| Spread operator | `{ ...obj, ...updates }` |
-| Array methods | `.filter()`, `.map()`, `.forEach()`, `.sort()`, `.findIndex()`, `.push()` |
-| localStorage | `getItem`, `setItem`, `JSON.parse/stringify` |
-| sessionStorage | Login session management |
-| Regular Expressions | `/^\d{4}[A-Z]{3,5}\d{3}$/` |
-| Ternary operator | `condition ? 'yes' : 'no'` |
-| `setTimeout` | Auto-remove toast after 3s |
-| `preventDefault()` | Stop form from reloading page |
+| Concept | What it does (Plain English) |
+|---------|-----------------------------|
+| DOM manipulation | Changing, adding, or deleting page elements dynamically without reloading the website |
+| Event handling | Waiting for user actions (like clicks or form submissions) and running code in response |
+| Arrow functions | A shorter, modern way of writing functions in JavaScript code |
+| Template literals | A clean way to create text strings with variables mixed in, using backticks |
+| Spread operator | A quick way to copy and merge data from one object or list into another |
+| Array methods | Built-in actions to filter, sort, loop, or search lists of data |
+| localStorage | Storing data in the browser that stays saved even after you close the tab |
+| sessionStorage | Storing data in the browser that gets automatically deleted when you close the tab |
+| Regular Expressions | Pattern matching rules used to check if input formats (like enrollment numbers) are valid |
+| Ternary operator | A quick, one-line shortcut for writing standard if-else decisions |
+| `setTimeout` | Running a specific function or action after a set amount of time has passed |
+| `preventDefault()` | Stopping the default browser behavior, like preventing form submissions from reloading the page |
 
 ---
 
